@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: krishimitra-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_NAME
+        value: KrishiMitra AI
+      - key: DEMO_MODE
+        value: "true"
+      - key: FRONTEND_ORIGINS
+        sync: false
+  - type: web
+    name: krishimitra-web
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    envVars:
+      - key: VITE_API_URL
+        sync: false
